@@ -1,10 +1,15 @@
 import type { APIRoute } from "astro";
 
-export const prerender = false; // <-- Обязательно для чтения query-параметров
+export const prerender = false;
 
 export const GET: APIRoute = ({ url }) => {
   const x = Number(url.searchParams.get("x"));
   const y = Number(url.searchParams.get("y"));
+
+  const response = (value: string) =>
+    new Response(value, {
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
 
   if (
     !Number.isSafeInteger(x) ||
@@ -12,17 +17,15 @@ export const GET: APIRoute = ({ url }) => {
     x <= 0 ||
     y <= 0
   ) {
-    return Response.json("NaN");
+    return response("NaN");
   }
 
   function gcd(a: number, b: number) {
     while (b !== 0) {
-      let remainder = a % b;
-      a = b;
-      b = remainder;
+      [a, b] = [b, a % b];
     }
     return a;
   }
 
-  return Response.json(String((x / gcd(x, y)) * y));
+  return response(String((x / gcd(x, y)) * y));
 };
