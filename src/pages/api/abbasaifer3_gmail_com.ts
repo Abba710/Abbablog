@@ -11,12 +11,7 @@ export const GET: APIRoute = ({ url }) => {
       headers: { "Content-Type": "text/plain; charset=utf-8" },
     });
 
-  if (
-    !Number.isSafeInteger(x) ||
-    !Number.isSafeInteger(y) ||
-    x <= 0 ||
-    y <= 0
-  ) {
+  if (!Number.isInteger(x) || !Number.isInteger(y) || x <= 0 || y <= 0) {
     return response("NaN");
   }
 
