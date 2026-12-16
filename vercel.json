@@ -4,12 +4,6 @@
   "installCommand": "pnpm install",
   "framework": "astro",
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/api/abbasaifer3_gmail_com",
-      "destination": "/api/abbasaifer3_gmail_com/"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
